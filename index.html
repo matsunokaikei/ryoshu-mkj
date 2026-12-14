@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領収書</title>
+<meta name="apple-mobile-web-app-title" content="領収書">
+<meta name="theme-color" content="#E6DCF7">
+<link rel="apple-touch-icon" href="icons/ryoshu-apple-180.png">
+<link rel="icon" href="icons/ryoshu-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  body{margin:0;background:#F6F2FC;color:#2b1d4a;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+  main{max-width:520px;margin:0 auto;padding:32px 20px;text-align:center}
+  img{width:120px;height:120px;border-radius:26px;box-shadow:0 2px 10px rgba(75,44,134,.2)}
+  h1{font-size:20px;margin:16px 0 8px}
+  ol{text-align:left;background:#fff;border-radius:12px;padding:16px 16px 16px 36px;border:1px solid #e3daf3}
+  a.btn{display:block;margin-top:20px;background:#4B2C86;color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-weight:700}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main id="setup" class="hidden">
+  <img src="icons/ryoshu-512.png" alt="領収書アイコン">
+  <h1>領収書アプリをホーム画面に追加</h1>
+  <ol>
+    <li><b>iPhone（Safari）</b>：画面下の共有ボタン →「ホーム画面に追加」→「追加」</li>
+    <li><b>Android（Chrome）</b>：右上の「︙」→「ホーム画面に追加」</li>
+  </ol>
+  <p>追加したアイコンから開くと、領収書作成アプリが起動します。</p>
+  <a class="btn" id="open" href="#">今すぐアプリを開く</a>
+</main>
+<script>
+  // 領収書作成Webアプリ（Google Apps Script）のURL。変わったときはここだけ書き換える
+  const APP = 'https://script.google.com/macros/s/AKfycby-u9yCEuznXW9K3wd7pRrQo92jZ4zCtT8pmFchWlw0zItIMr2HDiZETZRdV2NXKT-B/exec';
+  document.getElementById('open').href = APP;
+  if (new URLSearchParams(location.search).has('setup')) {
+    // 登録用の案内を表示。ホーム画面には「?setup」なしのURLで登録されるようにする
+    history.replaceState(null, '', location.pathname);
+    document.getElementById('setup').classList.remove('hidden');
+  } else {
+    // ホーム画面のアイコンから開いたときは、そのままアプリへ
+    location.replace(APP);
+  }
+</script>
+</body>
+</html>
